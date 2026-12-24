@@ -9,9 +9,66 @@ release is scoped to **WHCODE Learn**.
 - `backend/` contains the Node.js and Express API, using JavaScript ES modules.
 - MongoDB stores the academic hierarchy and learning resources:
   University → Course → Branch → Semester → Subject → Unit → Topic.
+- Uploaded PDF files are stored on the backend's private filesystem; MongoDB
+  stores their metadata.
 
 The interface uses a light blush-and-white palette with warm-orange accents,
 inspired by LPU UMS.
+
+## Project structure
+
+```text
+WHCODE/
+├── frontend/
+│   ├── index.html                 # Vite HTML entry
+│   └── src/
+│       ├── main.jsx               # Mounts the React application
+│       ├── App.jsx                # Session check and role-based view selection
+│       ├── api.js                 # Shared JSON API client
+│       ├── AuthPanel.jsx          # Sign-in, registration, and preview entry
+│       ├── AdminPanel.jsx         # Admin management interface
+│       ├── StudentWorkspace.jsx   # Student learning interface
+│       ├── data/                  # Sample preview content
+│       └── styles.css             # Application styles
+└── backend/
+    ├── src/
+    │   ├── server.js              # Environment checks, MongoDB, HTTP startup
+    │   ├── app.js                 # Express middleware and API route mounting
+    │   ├── auth.js                # Authentication helpers and role guards
+    │   ├── models.js              # Mongoose schemas and academic hierarchy
+    │   ├── routes-auth.js         # Registration, login, session, profile
+    │   ├── routes-academic.js     # Academic hierarchy endpoints
+    │   ├── routes-students.js     # Admin student management
+    │   ├── routes-resources.js    # Learning resources and PDF uploads
+    │   ├── errors.js              # API error handling
+    │   └── bootstrap-admin.js     # One-time first-admin setup
+    └── test/                      # Backend API tests
+```
+
+## Application flow
+
+1. Vite serves the React app. During local development it proxies `/api`
+   requests to the backend at `http://localhost:4000`.
+2. `App.jsx` checks `GET /api/auth/me` on startup. The backend verifies the
+   HttpOnly session cookie and returns the signed-in user, if any.
+3. Signed-out users see the authentication panel. They can sign in or register
+   as students; the sample preview opens local demo content without an account.
+4. The app selects the admin or student workspace from the user's role.
+   Administrators manage the academic hierarchy, enroll students, and publish
+   resources. Students browse resources scoped to their assigned branch and
+   semester.
+5. Frontend API calls go through `api.js` to Express. The backend applies
+   security, CORS, body parsing, authentication, and role checks before
+   calling route handlers. Handlers validate input, read or update MongoDB,
+   and access private PDF storage when needed.
+6. API results use a `{ "data": ... }` envelope; errors use an `{ "error": ... }`
+   envelope. `api.js` unwraps successful results and surfaces API errors to the
+   React interface.
+
+The backend connects to MongoDB before it starts listening. Academic records
+are linked through their parent IDs in this order:
+`University → Course → Branch → Semester → Subject → Unit → Topic`. Student
+accounts are assigned a branch and current semester by an administrator.
 
 ## Run locally
 
