@@ -55,8 +55,8 @@ WHCODE/
    as students; the sample preview opens local demo content without an account.
 4. The app selects the admin or student workspace from the user's role.
    Administrators manage the academic hierarchy, enroll students, and publish
-   resources. Students browse resources scoped to their assigned branch and
-   semester.
+   resources. Students browse resources within their assigned branch's academic
+   hierarchy.
 5. Frontend API calls go through `api.js` to Express. The backend applies
    security, CORS, body parsing, authentication, and role checks before
    calling route handlers. Handlers validate input, read or update MongoDB,
