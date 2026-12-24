@@ -1,44 +1,47 @@
 # WHCODE
 
-WHCODE is a university-focused learning platform. The initial release is scoped
-to **WHCODE Learn**; other product modules are out of scope.
+WHCODE is a university-focused learning platform for LPU students. The current
+release is scoped to **WHCODE Learn**.
 
 ## Architecture
 
 - `frontend/` contains the React application, built and served with Vite.
 - `backend/` contains the Node.js and Express API, using JavaScript ES modules.
-- MongoDB will store learning content using the hierarchy
-  University → Course → Branch → Semester → Subject → Unit → Topic → Notes.
-- Frontend and backend are independently installable and runnable.
+- MongoDB stores the academic hierarchy and learning resources:
+  University → Course → Branch → Semester → Subject → Unit → Topic.
 
-The frontend will use reusable UI components and feature-oriented Learn screens.
-The backend will grow into route, controller, service, and model layers as
-features are introduced. The visual direction takes cues from LPU UMS with a
-light blush and white palette, warm-orange accents, and a sans-serif font.
-
-## Development sequence
-
-1. Establish the frontend and backend foundations.
-2. Add university, course, branch, semester, and subject navigation.
-3. Add unit/topic resources, written notes, and PDF notes.
-4. Build the student dashboard and examination preparation experience.
-5. Add admin content management.
-6. Validate the product with tests, security hardening, and deployment setup.
+The interface uses a light blush-and-white palette with warm-orange accents,
+inspired by LPU UMS.
 
 ## Run locally
 
-In separate terminals:
+The frontend and backend run in separate terminals. Start MongoDB first.
 
-```sh
+### Backend
+
+Copy `backend/.env.example` to `backend/.env`, then set a private MongoDB URI
+and a random `JWT_SECRET` of at least 32 characters. Keep `.env` local.
+
+```powershell
 cd backend
 npm install
+npm test
 npm run dev
 ```
 
-```sh
+Create the first administrator once by following the bootstrap instructions in
+[`backend/README.md`](./backend/README.md). Administrators then create the
+university hierarchy, assign student course details, and manage learning
+resources through the admin panel. Student signup asks only for name, email,
+and password.
+
+### Frontend
+
+```powershell
 cd frontend
 npm install
 npm run dev
 ```
 
 The API health check is available at `http://localhost:4000/api/health`.
+Frontend API requests are proxied to the local backend by Vite.
