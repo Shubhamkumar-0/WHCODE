@@ -1,4 +1,4 @@
-import "dotenv/config";
+import "./environment.js";
 import mongoose from "mongoose";
 import { User } from "./models.js";
 import { hashPassword, passwordIsValid } from "./auth.js";

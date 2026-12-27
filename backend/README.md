@@ -5,7 +5,7 @@ records are seeded; academic paths must be created by an administrator.
 
 ## Setup
 
-Use Node.js 20 or newer. Copy `.env.example` to `.env`, set `MONGODB_URI`, a
+Use Node.js 22. See the [single-service deployment guide](../README.md#deploy-one-render-web-service). Copy `.env.example` to `.env`, set `MONGODB_URI`, a
 random `JWT_SECRET` of at least 32 characters, and the exact comma-separated
 frontend origins in `CORS_ORIGINS`. The API refuses to start without MongoDB or
 a valid JWT secret, and waits for the database connection before listening.
